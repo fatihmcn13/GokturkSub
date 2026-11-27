@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GokturkSub — Vocabulary &amp; Practice</title>
+  <link rel="stylesheet" href="practice.css" />
+</head>
+<body>
+  <div class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>GokturkSub</h1>
+          <span class="tagline" data-i18n="practiceTagline">Kelime Defteri &amp; Alıştırma Stüdyosu</span>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="vocab" data-i18n="tabVocab">📚 Kelimelerim</button>
+        <button class="tab" data-tab="flashcards" data-i18n="tabFlashcards">🃏 Bilgi Kartları</button>
+        <button class="tab" data-tab="quiz" data-i18n="tabQuiz">✅ Test</button>
+        <button class="tab" data-tab="typing" data-i18n="tabTyping">⌨️ Yazma</button>
+        <button class="tab" data-tab="listening" data-i18n="tabListening">🎧 Dinleme</button>
+      </nav>
+
+      <div class="header-stats">
+        <div class="pill amber">🔥 <strong id="hdr-streak">0</strong> <span data-i18n="hdrDays">Gün</span></div>
+        <div class="pill"><strong id="hdr-total">0</strong> <span data-i18n="hdrWords">Kelime</span></div>
+        <div class="pill green"><strong id="hdr-mastered">0</strong> <span data-i18n="hdrMastered">Öğrenildi</span></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- DAILY GOAL & SRS BANNER -->
+      <section class="daily-banner">
+        <div class="daily-left">
+          <div class="daily-title">
+            <span data-i18n="dailyGoal">🎯 Günlük Hedef</span>
+            <select id="daily-goal-select" class="mini-select">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+            </select>
+          </div>
+          <div class="daily-progress-row">
+            <div class="progress-track"><div class="progress-fill" id="daily-progress-fill" style="width:0%"></div></div>
+            <span class="daily-count" id="daily-count-label">0 / 10</span>
+          </div>
+        </div>
+        <div class="daily-right">
+          <div class="due-badge" id="due-badge"><span data-i18n="dueToday">⏰ Bugün tekrar:</span> <strong id="due-count">0</strong></div>
+          <button id="btn-start-srs" class="btn primary small-btn" data-i18n="startReview">Tekrarı Başlat</button>
+        </div>
+      </section>
+
+      <!-- TAB 1: VOCABULARY LIST -->
+      <section id="tab-vocab" class="tab-panel active">
+        <div class="toolbar">
+          <input type="search" id="search-input" class="input" data-i18n-placeholder="searchPlaceholder" placeholder="Kelime veya anlam ara..." />
+          <select id="filter-mastery" class="select">
+            <option value="all" data-i18n="filterAll">Tüm Seviyeler</option>
+            <option value="due" data-i18n="filterDue">⏰ Bugün Tekrar (SRS)</option>
+            <option value="0" data-i18n="filterNew">Yeni (0/3)</option>
+            <option value="1" data-i18n="filterLearning">Öğreniliyor (1-2/3)</option>
+            <option value="3" data-i18n="filterMastered">Öğrenildi (3/3)</option>
+          </select>
+          <button id="btn-export-anki" class="btn secondary" data-i18n="exportAnki">⬇ Anki CSV</button>
+          <button id="btn-export" class="btn secondary" data-i18n="exportJson">⬇ JSON</button>
+          <button id="btn-import" class="btn secondary" data-i18n="importBtn">⬆ İçe Aktar</button>
+          <input type="file" id="import-file-input" accept=".json,.csv,.tsv,.txt" style="display:none" />
+        </div>
+
+        <form id="add-word-form" class="add-word-bar">
+          <input type="text" id="new-word-input" class="input" data-i18n-placeholder="addWordPlaceholder" placeholder="Manuel kelime veya kalıp ekle..." required />
+          <button type="submit" class="btn primary" id="btn-add-word" data-i18n="addWordBtn">+ Çevir &amp; Ekle</button>
+        </form>
+
+        <div id="vocab-grid" class="vocab-grid"></div>
+      </section>
+
+      <!-- TAB 2: FLASHCARDS -->
+      <section id="tab-flashcards" class="tab-panel">
+        <div id="fc-container" class="practice-stage"></div>
+      </section>
+
+      <!-- TAB 3: MULTIPLE CHOICE QUIZ -->
+      <section id="tab-quiz" class="tab-panel">
+        <div id="quiz-container" class="practice-stage"></div>
+      </section>
+
+      <!-- TAB 4: TYPING PRACTICE -->
+      <section id="tab-typing" class="tab-panel">
+        <div id="typing-container" class="practice-stage"></div>
+      </section>
+
+      <!-- TAB 5: LISTENING PRACTICE -->
+      <section id="tab-listening" class="tab-panel">
+        <div id="listening-container" class="practice-stage"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="practice.js"></script>
+</body>
+</html>

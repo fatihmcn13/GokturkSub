@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GokturkSub</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>GokturkSub</h1>
+          <p class="subtitle" data-i18n="popupSubtitle">Çift Altyazı &amp; Kelime Stüdyosu</p>
+        </div>
+      </div>
+      <label class="switch" data-i18n-title="toggleExtensionTitle" title="Eklentiyi Aç / Kapat">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-val" id="stat-total">0</span>
+        <span class="stat-label" data-i18n="statSaved">Kayıtlı</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val accent-amber" id="stat-due">0</span>
+        <span class="stat-label" data-i18n="statDue">Bugün Tekrar</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val accent-green" id="stat-streak">🔥 0</span>
+        <span class="stat-label" data-i18n="statStreak">Gün Seri</span>
+      </div>
+    </section>
+
+    <button id="btn-open-practice" class="primary-btn">
+      <span data-i18n="openPracticeBtn">🎯 Alıştırma &amp; Kelime Defterini Aç</span>
+    </button>
+
+    <section class="card settings-card">
+      <div class="section-title" data-i18n="subtitleSettings">Altyazı Ayarları</div>
+
+      <div class="setting-row">
+        <span data-i18n="showOriginalSub">Orijinal Altyazıyı Göster</span>
+        <label class="switch small">
+          <input type="checkbox" id="toggle-original" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span data-i18n="showTranslatedSub">Çeviri Altyazıyı Göster</span>
+        <label class="switch small">
+          <input type="checkbox" id="toggle-turkish" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span data-i18n="pauseOnHover">Kelimeye Gelince Duraklat</span>
+        <label class="switch small">
+          <input type="checkbox" id="toggle-autopause" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span data-i18n="pauseAfterCue">Cümle Sonunda Duraklat</span>
+        <label class="switch small">
+          <input type="checkbox" id="toggle-autopause-cue" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span data-i18n="rightTranscript">Sağ Transkript Paneli</span>
+        <label class="switch small">
+          <input type="checkbox" id="toggle-transcript" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row column">
+        <div class="range-header">
+          <span data-i18n="subtitleSize">Altyazı Boyutu</span>
+          <span id="font-size-val" class="badge">22px</span>
+        </div>
+        <input type="range" id="range-fontsize" min="16" max="34" step="1" value="22" />
+      </div>
+    </section>
+
+    <section class="card recent-card">
+      <div class="section-title" data-i18n="recentWords">Son Kaydedilen Kelimeler</div>
+      <div id="recent-list" class="recent-list">
+        <div class="empty-msg" data-i18n="recentEmpty">Henüz kelime kaydetmedin. Videoda bir altyazı kelimesine tıkla!</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="shortcut"><kbd>A</kbd> <span data-i18n="scPrev">Önceki</span></span>
+      <span class="shortcut"><kbd>S</kbd> <span data-i18n="scRepeat">Tekrar</span></span>
+      <span class="shortcut"><kbd>D</kbd> <span data-i18n="scNext">Sonraki</span></span>
+      <span class="shortcut"><kbd>R</kbd> <span data-i18n="scLoop">Döngü</span></span>
+    </footer>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
