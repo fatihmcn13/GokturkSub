@@ -4,6 +4,27 @@
 
 A 100% **free, ad-free, open-source** browser extension for **YouTube, Netflix, and Amazon Prime Video** — built for bilingual subtitle watching, active language learning, and optional Neural Turkish dubbing.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/581295bc-22e4-4037-b921-0d7bd18d28b8" alt="GokturkSub — Dual Subtitles, Word Dictionary and Live Transcript" width="100%" />
+</p>
+
+---
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="72%" align="center" valign="top">
+      <img src="https://github.com/user-attachments/assets/81ecdfc1-57c6-4e64-8247-82eb9c397752" alt="Vocabulary Hub and Practice Studio" width="100%" /><br/>
+      <sub><b>Vocabulary Hub &amp; Practice Studio (SRS + 4 Modes)</b></sub>
+    </td>
+    <td width="28%" align="center" valign="top">
+      <img src="https://github.com/user-attachments/assets/2d0628d9-f39a-4665-82e4-75609b36bbd4" alt="Quick Settings Popup" width="100%" /><br/>
+      <sub><b>Quick Settings &amp; Daily Streak Popup</b></sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## 💡 Why GokturkSub?

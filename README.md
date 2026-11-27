@@ -4,6 +4,27 @@
 
 **YouTube, Netflix ve Amazon Prime Video** için geliştirilmiş; tamamen **ücretsiz, reklamsız ve açık kaynak** çift altyazı, etkileşimli dil öğrenme ve opsiyonel Neural Türkçe dublaj eklentisi.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/581295bc-22e4-4037-b921-0d7bd18d28b8" alt="GokturkSub — Çift Altyazı, Kelime Sözlüğü ve Canlı Transkript" width="100%" />
+</p>
+
+---
+
+## 📸 Ekran Görüntüleri
+
+<table>
+  <tr>
+    <td width="72%" align="center" valign="top">
+      <img src="https://github.com/user-attachments/assets/81ecdfc1-57c6-4e64-8247-82eb9c397752" alt="Kelime Defteri ve Alıştırma Stüdyosu" width="100%" /><br/>
+      <sub><b>Kelime Defteri &amp; Alıştırma Stüdyosu (SRS + 4 Mod)</b></sub>
+    </td>
+    <td width="28%" align="center" valign="top">
+      <img src="https://github.com/user-attachments/assets/2d0628d9-f39a-4665-82e4-75609b36bbd4" alt="Hızlı Kontrol Popup Menüsü" width="100%" /><br/>
+      <sub><b>Hızlı Ayarlar &amp; Seri Popup'ı</b></sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## 💡 Neden GokturkSub?
