@@ -11,6 +11,7 @@ function detectDefaultTargetLang() {
 
 const DEFAULT_SETTINGS = {
   enabled: true,
+  uiLang: 'auto', // auto | tr | en
   showOriginal: true,
   showTurkish: true,
   autoPauseOnHover: true,

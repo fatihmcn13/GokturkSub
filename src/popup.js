@@ -1,5 +1,5 @@
 // GokturkSub Popup Script
-const { t, applyDomTranslations } = window.GokturkI18n;
+const { t, setLang, applyDomTranslations } = window.GokturkI18n;
 
 function sendBg(msg) {
   return new Promise((resolve) => {
@@ -25,8 +25,8 @@ function tts(text) {
 }
 
 async function init() {
-  applyDomTranslations(document);
   const toggleEnabled = document.getElementById('toggle-enabled');
+  const selectUiLang = document.getElementById('select-uilang');
   const toggleOriginal = document.getElementById('toggle-original');
   const toggleTurkish = document.getElementById('toggle-turkish');
   const toggleAutopause = document.getElementById('toggle-autopause');
@@ -44,6 +44,9 @@ async function init() {
 
   if (settingsRes?.ok && settingsRes.settings) {
     const s = settingsRes.settings;
+    setLang(s.uiLang || 'auto');
+    applyDomTranslations(document);
+    selectUiLang.value = s.uiLang || 'auto';
     toggleEnabled.checked = Boolean(s.enabled);
     toggleOriginal.checked = s.showOriginal !== false;
     toggleTurkish.checked = Boolean(s.showTurkish);
@@ -52,12 +55,21 @@ async function init() {
     toggleTranscript.checked = Boolean(s.showTranscript);
     rangeFontSize.value = s.fontSize || 22;
     fontSizeVal.textContent = `${s.fontSize || 22}px`;
+  } else {
+    applyDomTranslations(document);
   }
 
   const vocab = wordsRes?.ok && Array.isArray(wordsRes.vocab) ? wordsRes.vocab : [];
   const stats = statsRes?.ok && statsRes.stats ? statsRes.stats : { streakDays: 0 };
   renderStats(vocab, stats);
   renderRecent(vocab);
+
+  selectUiLang.addEventListener('change', () => {
+    const val = selectUiLang.value;
+    setLang(val);
+    applyDomTranslations(document);
+    sendBg({ type: 'SAVE_SETTINGS', settings: { uiLang: val } });
+  });
 
   toggleEnabled.addEventListener('change', () => {
     sendBg({ type: 'SAVE_SETTINGS', settings: { enabled: toggleEnabled.checked } });

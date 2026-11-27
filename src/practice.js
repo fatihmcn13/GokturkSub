@@ -78,10 +78,16 @@ function getPracticeDeck() {
 }
 
 async function loadVocab() {
-  const [wordsRes, statsRes] = await Promise.all([
+  const [settingsRes, wordsRes, statsRes] = await Promise.all([
+    sendBg({ type: 'GET_SETTINGS' }),
     sendBg({ type: 'GET_WORDS' }),
     sendBg({ type: 'GET_STATS' })
   ]);
+  if (settingsRes?.ok && settingsRes.settings?.uiLang) {
+    window.GokturkI18n.setLang(settingsRes.settings.uiLang);
+    document.title = t('practicePageTitle');
+    applyDomTranslations(document);
+  }
   vocab = wordsRes?.ok && Array.isArray(wordsRes.vocab) ? wordsRes.vocab : [];
   if (statsRes?.ok && statsRes.stats) {
     stats = statsRes.stats;
@@ -89,6 +95,15 @@ async function loadVocab() {
   updateHeaderStats();
   renderVocabList();
 }
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.settings?.newValue?.uiLang) {
+    window.GokturkI18n.setLang(changes.settings.newValue.uiLang);
+    document.title = t('practicePageTitle');
+    applyDomTranslations(document);
+    switchTab(activeTab);
+  }
+});
 
 function updateHeaderStats() {
   document.getElementById('hdr-total').textContent = vocab.length;

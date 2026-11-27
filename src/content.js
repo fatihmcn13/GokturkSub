@@ -479,6 +479,7 @@
     ]);
     if (settingsRes?.ok && settingsRes.settings) {
       state.settings = { ...state.settings, ...settingsRes.settings };
+      window.GokturkI18n?.setLang(state.settings.uiLang || 'auto');
     }
     if (wordsRes?.ok && Array.isArray(wordsRes.vocab)) {
       state.savedWords = new Set(wordsRes.vocab.map((w) => w.word));
@@ -486,11 +487,39 @@
     applySettingsToUI();
   }
 
+  function rebuildLocalizedPanels() {
+    if (settingsPanelEl) {
+      const wasOpen = state.panelOpen;
+      settingsPanelEl.remove();
+      settingsPanelEl = null;
+      ensureSettingsPanel();
+      if (wasOpen) toggleSettingsPanel(true);
+    }
+    if (transcriptEl) {
+      transcriptEl.remove();
+      transcriptEl = null;
+      transcriptListEl = null;
+      transcriptSearchEl = null;
+      ensureTranscriptDrawer();
+      renderTranscriptList();
+    }
+    if (loopBadgeEl) loopBadgeEl.textContent = t('loopBadge');
+    if (autoPauseBadgeEl) autoPauseBadgeEl.textContent = t('autoPauseBadge');
+    applySettingsToUI();
+  }
+
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     if (changes.settings?.newValue) {
+      const prevUiLang = state.settings.uiLang || 'auto';
       state.settings = { ...state.settings, ...changes.settings.newValue };
-      applySettingsToUI();
+      const nextUiLang = state.settings.uiLang || 'auto';
+      if (prevUiLang !== nextUiLang) {
+        window.GokturkI18n?.setLang(nextUiLang);
+        rebuildLocalizedPanels();
+      } else {
+        applySettingsToUI();
+      }
     }
     if (changes.vocab?.newValue) {
       state.savedWords = new Set(changes.vocab.newValue.map((w) => w.word));

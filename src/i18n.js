@@ -10,11 +10,28 @@
     'en'
   ).toLowerCase();
 
-  const lang = rawLang.startsWith('tr') ? 'tr' : 'en';
+  const detectedLang = rawLang.startsWith('tr') ? 'tr' : 'en';
+  let lang = detectedLang;
+
+  function resolveLang(pref) {
+    if (pref === 'tr' || pref === 'en') return pref;
+    return detectedLang;
+  }
+
+  function setLang(pref) {
+    lang = resolveLang(pref);
+    return lang;
+  }
+
+  function getLang() {
+    return lang;
+  }
 
   const STRINGS = {
     tr: {
       // Popup
+      uiLangLabel: 'Arayüz Dili',
+      uiLangAuto: 'Otomatik',
       popupSubtitle: 'Çift Altyazı & Kelime Stüdyosu',
       toggleExtensionTitle: 'Eklentiyi Aç / Kapat',
       statSaved: 'Kayıtlı',
@@ -174,6 +191,8 @@
 
     en: {
       // Popup
+      uiLangLabel: 'UI Language',
+      uiLangAuto: 'Auto',
       popupSubtitle: 'Dual Subtitles & Vocab Studio',
       toggleExtensionTitle: 'Enable / Disable Extension',
       statSaved: 'Saved',
@@ -354,5 +373,13 @@
     });
   }
 
-  window.GokturkI18n = { lang, t, applyDomTranslations };
+  window.GokturkI18n = {
+    get lang() {
+      return lang;
+    },
+    getLang,
+    setLang,
+    t,
+    applyDomTranslations
+  };
 })();
