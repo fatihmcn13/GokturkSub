@@ -102,10 +102,3 @@ pip install edge-tts
 Bu proje topluluğa aittir. Yeni video platformları (`src/platforms.js`), yeni arayüz dilleri (`src/i18n.js`), hata düzeltmeleri veya yeni öğrenme modları eklemek için **Issue** açabilir ya da **Pull Request** gönderebilirsiniz.
 
 Birilerine faydası dokunması dileğiyle! ⭐
-
-<img width="1805" height="1022" alt="image" src="https://github.com/user-attachments/assets/581295bc-22e4-4037-b921-0d7bd18d28b8" />
-
-<img width="299" height="670" alt="image" src="https://github.com/user-attachments/assets/2d0628d9-f39a-4665-82e4-75609b36bbd4" />
-
-<img width="2535" height="1188" alt="image" src="https://github.com/user-attachments/assets/81ecdfc1-57c6-4e64-8247-82eb9c397752" />
-
